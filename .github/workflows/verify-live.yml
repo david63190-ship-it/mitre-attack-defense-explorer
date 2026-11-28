@@ -14,6 +14,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Diagnose which build is served
+        run: |
+          set -uo pipefail
+          curl -sS "$SITE/" -o page.html
+          echo "----- <script> tags in served index.html -----"
+          grep -o '<script[^>]*>' page.html || true
+          if grep -q '/src/main.jsx' page.html; then
+            echo "::error::Cloudflare is serving the SOURCE index.html, not dist/. Set the Pages build output directory to 'dist' (and build command 'npm run build'), then redeploy."
+          elif grep -q '/assets/' page.html; then
+            echo "Served index.html is the built dist/ version."
+          fi
+
       - name: Check security headers
         run: |
           set -euo pipefail
@@ -33,6 +45,7 @@ jobs:
           exit $fail
 
       - name: Check data JSON loads
+        if: always()
         run: |
           set -euo pipefail
           curl -sS -D data_headers.txt -o data.json "$SITE/data/attack_mvp.json"
