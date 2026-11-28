@@ -1,0 +1,48 @@
+name: Verify live site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE: https://attack-defense-explorer.pages.dev
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check security headers
+        run: |
+          set -euo pipefail
+          curl -sS -D headers.txt -o index.html "$SITE/"
+          echo "----- response headers -----"; cat headers.txt
+          fail=0
+          check() { if grep -qiE "$1" headers.txt; then echo "PASS  $2"; else echo "::error::FAIL  $2"; fail=1; fi; }
+          check '^HTTP/[0-9.]+ 200'                                    "HTTP 200"
+          check '^content-security-policy:.*default-src .self.'       "CSP default-src 'self'"
+          check '^content-security-policy:.*frame-ancestors .none.'   "CSP frame-ancestors 'none'"
+          if grep -qi '^content-security-policy:.*unsafe-eval' headers.txt; then echo "::error::FAIL  CSP contains unsafe-eval"; fail=1; else echo "PASS  CSP has no unsafe-eval"; fi
+          check '^strict-transport-security:.*max-age=[1-9]'          "Strict-Transport-Security"
+          check '^x-content-type-options: *nosniff'                   "X-Content-Type-Options: nosniff"
+          check '^x-frame-options: *DENY'                             "X-Frame-Options: DENY"
+          check '^referrer-policy: *strict-origin-when-cross-origin'  "Referrer-Policy: strict-origin-when-cross-origin"
+          grep -q 'id="root"' index.html && echo "PASS  index.html served" || { echo "::error::FAIL  index.html"; fail=1; }
+          exit $fail
+
+      - name: Check data JSON loads
+        run: |
+          set -euo pipefail
+          curl -sS -D data_headers.txt -o data.json "$SITE/data/attack_mvp.json"
+          grep -qiE '^HTTP/[0-9.]+ 200' data_headers.txt
+          grep -qi '^content-type: *application/json' data_headers.txt
+          python3 -c "
+          import json
+          d = json.load(open('data.json')); m = d['meta']
+          assert m['attack_version'] == '20.1'
+          assert 'The MITRE Corporation' in m['attribution']
+          assert len(d['controls']) == 14 and len(d['tactics']) == 11 and len(d['techniques']) >= 25
+          print('PASS  data JSON: v%s, %d controls, %d tactics, %d techniques' % (m['attack_version'], len(d['controls']), len(d['tactics']), len(d['techniques'])))
+          "
