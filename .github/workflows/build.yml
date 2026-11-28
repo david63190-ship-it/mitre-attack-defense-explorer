@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Rebuild ATT&CK data (offline)
+        run: python3 scripts/build_attack_json.py
+
+      - name: Check committed data is up to date
+        run: |
+          # generated_at changes every run, so compare everything except that field
+          git show HEAD:public/data/attack_mvp.json | python3 -c "import json,sys; d=json.load(sys.stdin); d['meta'].pop('generated_at'); print(json.dumps(d,sort_keys=True))" > /tmp/committed.json
+          python3 -c "import json; d=json.load(open('public/data/attack_mvp.json')); d['meta'].pop('generated_at'); print(json.dumps(d,sort_keys=True))" > /tmp/generated.json
+          diff -q /tmp/committed.json /tmp/generated.json || { echo "::error::public/data/attack_mvp.json is stale. Run python3 scripts/build_attack_json.py and commit."; exit 1; }
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify static output
+        run: |
+          test -f dist/data/attack_mvp.json
+          test -f dist/_headers
+          grep -q "Content-Security-Policy" dist/_headers
+          grep -q "Strict-Transport-Security" dist/_headers
+          grep -q "X-Frame-Options: DENY" dist/_headers
+          echo "dist/ contains data and security headers"
