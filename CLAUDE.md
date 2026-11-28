@@ -1,0 +1,44 @@
+# MITRE ATT&CK Defense Explorer — Project Guide
+
+Educational, 100% static web app that maps 14 practical defensive controls to 25 curated
+MITRE ATT&CK® Enterprise (v20.1) techniques and shows coverage per technique.
+
+Non-negotiable rules live in `.claude/rules/constraints.md`. Read them before changing anything.
+
+## Stack
+- React 18+ (function components + hooks), Vite, Tailwind CSS (v3, PostCSS), `lucide-react` icons
+- Python 3 (standard library only) data builder: `scripts/build_attack_json.py`
+- Hosting target: Cloudflare Pages (static `dist/`), headers via `public/_headers`
+
+## Folder layout
+```
+CLAUDE.md
+.claude/rules/constraints.md
+scripts/build_attack_json.py     # offline, self-contained; writes public/data/attack_mvp.json
+public/_headers                  # Cloudflare Pages security headers
+public/data/attack_mvp.json      # generated data (committed; regenerate with the script)
+src/main.jsx, src/App.jsx, src/index.css
+src/hooks/useCoverageCalc.js
+src/components/PresetBar.jsx, ControlChecklist.jsx, CoverageBar.jsx,
+               MatrixGrid.jsx, TechniqueDrawer.jsx, AttributionFooter.jsx
+```
+
+## Static JSON schema (`/data/attack_mvp.json`)
+```
+meta:       { attack_version: "20.1", generated_at: ISO-8601, attribution, disclaimer, notes[] }
+controls:   [{ id, label, category, description, mitigates_mitre_ids: ["M10xx"] }]   # 14
+tactics:    [{ id, name, order }]                                                     # 11
+techniques: [{ id, name, tactic_ids: ["TA00xx"], plain_english, mitigation_ids: ["M10xx"], mitre_url }]  # 25
+```
+
+## Coverage rules (`src/hooks/useCoverageCalc.js`)
+For each technique, count ACTIVE controls whose `mitigates_mitre_ids` intersect `technique.mitigation_ids`.
+- 0 → `exposed` (rose)   - 1 → `partial` (amber)   - 2+ → `mitigated` (emerald)
+- `% Covered` = (partial + mitigated) / total techniques.
+Active control IDs are synced to `?controls=id1,id2` for shareable postures.
+
+## Commands
+- `python3 scripts/build_attack_json.py` — regenerate data
+- `npm run dev` — local dev server
+- `npm run build` — production build to `dist/`
+- `npm run preview` — serve the built `dist/`
