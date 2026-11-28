@@ -18,7 +18,7 @@ scripts/build_attack_json.py     # offline, self-contained; writes public/data/a
 public/_headers                  # Cloudflare Pages security headers
 public/data/attack_mvp.json      # generated data (committed; regenerate with the script)
 src/main.jsx, src/App.jsx, src/index.css
-src/hooks/useCoverageCalc.js
+src/hooks/useCoverageCalc.js     # + useCoverageCalc.test.js (Vitest)
 src/components/PresetBar.jsx, ControlChecklist.jsx, CoverageBar.jsx,
                MatrixGrid.jsx, TechniqueDrawer.jsx, AttributionFooter.jsx
 ```
@@ -40,5 +40,6 @@ Active control IDs are synced to `?controls=id1,id2` for shareable postures.
 ## Commands
 - `python3 scripts/build_attack_json.py` — regenerate data
 - `npm run dev` — local dev server
+- `npm test` — Vitest unit tests (coverage rules + presets)
 - `npm run build` — production build to `dist/`
 - `npm run preview` — serve the built `dist/`
