@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Shield } from 'lucide-react'
 import useCoverageCalc from './hooks/useCoverageCalc.js'
 import PresetBar from './components/PresetBar.jsx'
+import HowToUse from './components/HowToUse.jsx'
 import ControlChecklist from './components/ControlChecklist.jsx'
 import CoverageBar from './components/CoverageBar.jsx'
 import MatrixGrid from './components/MatrixGrid.jsx'
@@ -113,6 +114,8 @@ export default function App() {
         </div>
         <PresetBar activeIds={activeIds} onApply={applyPreset} />
       </header>
+
+      <HowToUse />
 
       <div className="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
         <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-1">
