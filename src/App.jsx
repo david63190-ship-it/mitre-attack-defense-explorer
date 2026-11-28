@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Shield } from 'lucide-react'
-import useCoverageCalc from './hooks/useCoverageCalc.js'
+import useCoverageCalc, { computeBiggestWins } from './hooks/useCoverageCalc.js'
 import PresetBar from './components/PresetBar.jsx'
 import HowToUse from './components/HowToUse.jsx'
+import BiggestWins from './components/BiggestWins.jsx'
+import ShareLink from './components/ShareLink.jsx'
 import ControlChecklist from './components/ControlChecklist.jsx'
 import CoverageBar from './components/CoverageBar.jsx'
 import MatrixGrid from './components/MatrixGrid.jsx'
@@ -62,6 +64,7 @@ export default function App() {
   }, [activeIds, data])
 
   const coverage = useCoverageCalc(data, activeIds)
+  const biggestWins = useMemo(() => computeBiggestWins(data, activeIds, coverage), [data, activeIds, coverage])
 
   const toggle = useCallback((id) => {
     setActiveIds((prev) => {
@@ -112,7 +115,10 @@ export default function App() {
             </p>
           </div>
         </div>
-        <PresetBar activeIds={activeIds} onApply={applyPreset} />
+        <div className="flex flex-wrap items-center gap-2">
+          <PresetBar activeIds={activeIds} onApply={applyPreset} />
+          <ShareLink />
+        </div>
       </header>
 
       <HowToUse />
@@ -129,6 +135,7 @@ export default function App() {
         </div>
         <main className="min-w-0 space-y-4">
           <CoverageBar coverage={coverage} onTacticClick={jumpToTactic} />
+          <BiggestWins wins={biggestWins} exposedCount={coverage.totals.exposed} onEnable={enable} onSelectTechnique={setSelectedId} />
           <MatrixGrid
             tactics={data.tactics}
             techniques={data.techniques}

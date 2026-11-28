@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import useCoverageCalc, { computeCoverage, controlsCovering, statusFor } from './useCoverageCalc.js'
+import useCoverageCalc, { computeBiggestWins, computeCoverage, controlsCovering, statusFor } from './useCoverageCalc.js'
 import { PRESETS } from '../components/PresetBar.jsx'
 
 const data = JSON.parse(readFileSync(new URL('../../public/data/attack_mvp.json', import.meta.url), 'utf8'))
@@ -126,5 +126,39 @@ describe('useCoverageCalc hook', () => {
     }
     renderToString(createElement(Probe))
     expect(result).toEqual(computeCoverage(data, preset('home')))
+  })
+})
+
+describe('computeBiggestWins', () => {
+  const run = (ids, limit) => {
+    const active = new Set(ids)
+    return computeBiggestWins(fixture, active, computeCoverage(fixture, active), limit)
+  }
+
+  it('ranks inactive controls by exposed techniques cleared', () => {
+    // Nothing active: a clears T1, b clears T1, c clears T1 + T2.
+    const wins = run([])
+    expect(wins.map((w) => w.control.id)).toEqual(['c', 'a', 'b'])
+    expect(wins[0]).toMatchObject({ clearsExposed: 2, upgradesPartial: 0, exposedIds: ['T1', 'T2'] })
+  })
+
+  it('uses partial -> mitigated upgrades as the tie-breaker and skips active controls', () => {
+    // a active: T1 partial, T2 exposed. b upgrades T1; c clears T2 and upgrades T1.
+    const wins = run(['a'])
+    expect(wins.map((w) => w.control.id)).toEqual(['c', 'b'])
+    expect(wins[0]).toMatchObject({ clearsExposed: 1, upgradesPartial: 1 })
+    expect(wins[1]).toMatchObject({ clearsExposed: 0, upgradesPartial: 1 })
+  })
+
+  it('leaves out controls that would change nothing, and respects the limit', () => {
+    expect(run(['a', 'b', 'c'])).toEqual([])
+    expect(run([], 1).map((w) => w.control.id)).toEqual(['c'])
+  })
+
+  it('never suggests more than 3 by default on the real dataset, all genuinely inactive', () => {
+    const active = preset('home')
+    const wins = computeBiggestWins(data, active, computeCoverage(data, active))
+    expect(wins.length).toBeLessThanOrEqual(3)
+    for (const w of wins) expect(active.has(w.control.id)).toBe(false)
   })
 })

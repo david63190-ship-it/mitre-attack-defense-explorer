@@ -20,7 +20,8 @@ public/data/attack_mvp.json      # generated data (committed; regenerate with th
 src/main.jsx, src/App.jsx, src/index.css
 src/hooks/useCoverageCalc.js     # + useCoverageCalc.test.js (Vitest)
 src/components/PresetBar.jsx, ControlChecklist.jsx, CoverageBar.jsx,
-               MatrixGrid.jsx, TechniqueDrawer.jsx, AttributionFooter.jsx, HowToUse.jsx
+               MatrixGrid.jsx, TechniqueDrawer.jsx, AttributionFooter.jsx, HowToUse.jsx,
+               BiggestWins.jsx (top 3 inactive controls by exposed cleared, then partial upgraded), ShareLink.jsx
 src/lib/howToUsePref.js          # remembers 'hide How to use' in localStorage only (+ test)
 ```
 
