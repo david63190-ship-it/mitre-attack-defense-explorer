@@ -1,6 +1,6 @@
 # ATT&CK Defense Explorer
 
-Educational, 100% static React + Vite + Tailwind app mapping 14 practical defensive controls to 25 curated
+Educational, 100% static React + Vite + Tailwind app mapping 14 practical defensive controls to 26 curated
 MITRE ATT&CK® Enterprise v20.1 techniques. See `CLAUDE.md` for the stack, schema and coverage rules.
 
 ```bash

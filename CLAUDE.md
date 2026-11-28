@@ -1,6 +1,6 @@
 # MITRE ATT&CK Defense Explorer — Project Guide
 
-Educational, 100% static web app that maps 14 practical defensive controls to 25 curated
+Educational, 100% static web app that maps 14 practical defensive controls to 26 curated
 MITRE ATT&CK® Enterprise (v20.1) techniques and shows coverage per technique.
 
 Non-negotiable rules live in `.claude/rules/constraints.md`. Read them before changing anything.
@@ -28,7 +28,7 @@ src/components/PresetBar.jsx, ControlChecklist.jsx, CoverageBar.jsx,
 meta:       { attack_version: "20.1", generated_at: ISO-8601, attribution, disclaimer, notes[] }
 controls:   [{ id, label, category, description, mitigates_mitre_ids: ["M10xx"] }]   # 14
 tactics:    [{ id, name, order }]                                                     # 11
-techniques: [{ id, name, tactic_ids: ["TA00xx"], plain_english, mitigation_ids: ["M10xx"], mitre_url }]  # 25
+techniques: [{ id, name, tactic_ids: ["TA00xx"], plain_english, mitigation_ids: ["M10xx"], mitre_url }]  # 26
 ```
 
 ## Coverage rules (`src/hooks/useCoverageCalc.js`)

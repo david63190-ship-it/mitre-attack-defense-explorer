@@ -1,7 +1,7 @@
 {
   "meta": {
     "attack_version": "20.1",
-    "generated_at": "2026-11-28T21:48:50+00:00",
+    "generated_at": "2026-11-28T21:53:25+00:00",
     "attribution": "This project makes use of ATT&CK®. © The MITRE Corporation.",
     "disclaimer": "Educational use only. Control-to-technique mappings are a simplified, curated teaching aid and are not a security assessment, certification or guarantee of protection.",
     "notes": [
@@ -477,6 +477,21 @@
         "M1054"
       ],
       "mitre_url": "https://attack.mitre.org/techniques/T1685/"
+    },
+    {
+      "id": "T1686",
+      "name": "Disable or Modify System Firewall",
+      "tactic_ids": [
+        "TA0112"
+      ],
+      "plain_english": "Turning off or adding permissive rules to the host firewall so malicious traffic can get in or out.",
+      "mitigation_ids": [
+        "M1018",
+        "M1022",
+        "M1024",
+        "M1047"
+      ],
+      "mitre_url": "https://attack.mitre.org/techniques/T1686/"
     },
     {
       "id": "T1110",

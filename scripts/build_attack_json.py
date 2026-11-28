@@ -115,6 +115,8 @@ TECHNIQUES = [
     ("T1685", "Disable or Modify Tools", ["TA0112"], ["M1018", "M1022", "M1024", "M1038", "M1042", "M1047", "M1054"],
      "Stopping, killing or reconfiguring antivirus, EDR, logging agents or other security tools to blind defenders. "
      "Replaces the revoked T1562 Impair Defenses."),
+    ("T1686", "Disable or Modify System Firewall", ["TA0112"], ["M1018", "M1022", "M1024", "M1047"],
+     "Turning off or adding permissive rules to the host firewall so malicious traffic can get in or out."),
     ("T1110", "Brute Force", ["TA0006"], ["M1018", "M1027", "M1032", "M1036"],
      "Guessing passwords at scale, including password spraying and credential stuffing."),
     ("T1555", "Credentials from Password Stores", ["TA0006"], ["M1026", "M1027", "M1051"],
@@ -171,7 +173,7 @@ def build() -> dict:
 def validate(controls, tactics, techniques) -> None:
     assert len(controls) == 14, f"expected 14 controls, got {len(controls)}"
     assert len(tactics) == 11, f"expected 11 tactics, got {len(tactics)}"
-    assert len(techniques) == 25, f"expected 25 techniques, got {len(techniques)}"
+    assert len(techniques) == 26, f"expected 26 techniques, got {len(techniques)}"
     tactic_ids = {t["id"] for t in tactics}
     control_mids = {m for c in controls for m in c["mitigates_mitre_ids"]}
     for t in techniques:
