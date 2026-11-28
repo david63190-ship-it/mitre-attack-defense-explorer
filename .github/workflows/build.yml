@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
           cache: npm
@@ -36,6 +36,9 @@ jobs:
           git show HEAD:public/data/attack_mvp.json | python3 -c "import json,sys; d=json.load(sys.stdin); d['meta'].pop('generated_at'); print(json.dumps(d,sort_keys=True))" > /tmp/committed.json
           python3 -c "import json; d=json.load(open('public/data/attack_mvp.json')); d['meta'].pop('generated_at'); print(json.dumps(d,sort_keys=True))" > /tmp/generated.json
           diff -q /tmp/committed.json /tmp/generated.json || { echo "::error::public/data/attack_mvp.json is stale. Run python3 scripts/build_attack_json.py and commit."; exit 1; }
+
+      - name: Unit tests
+        run: npm test
 
       - name: Build
         run: npm run build
