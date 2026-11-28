@@ -12,16 +12,16 @@ export default function ControlChecklist({ controls, activeIds, onToggle, onSele
     <aside aria-label="Defensive controls" className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-300">
-          Controls <span className="text-slate-500">({activeIds.size}/{controls.length})</span>
+          Controls <span className="text-slate-400" aria-label={`${activeIds.size} of ${controls.length} selected`}>({activeIds.size}/{controls.length})</span>
         </h2>
         <div className="flex gap-1">
           <button type="button" onClick={onSelectAll}
             className="flex items-center gap-1 rounded border border-slate-700 px-2 py-1 text-xs text-slate-200 hover:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
-            <CheckSquare className="h-3.5 w-3.5" aria-hidden="true" /> Select All
+            <CheckSquare className="h-3.5 w-3.5" aria-hidden="true" /> Select All<span className="sr-only"> controls</span>
           </button>
           <button type="button" onClick={onClearAll}
             className="flex items-center gap-1 rounded border border-slate-700 px-2 py-1 text-xs text-slate-200 hover:border-rose-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
-            <XSquare className="h-3.5 w-3.5" aria-hidden="true" /> Clear All
+            <XSquare className="h-3.5 w-3.5" aria-hidden="true" /> Clear All<span className="sr-only"> controls</span>
           </button>
         </div>
       </div>
@@ -40,7 +40,9 @@ export default function ControlChecklist({ controls, activeIds, onToggle, onSele
                   />
                   <span>
                     <span className="font-medium text-slate-100">{c.label}</span>
-                    <span className="block text-xs text-slate-400">{c.mitigates_mitre_ids.join(', ')}</span>
+                    <span className="block text-xs text-slate-400">
+                      <span className="sr-only">ATT&CK mitigations </span>{c.mitigates_mitre_ids.join(', ')}
+                    </span>
                   </span>
                 </label>
               </li>

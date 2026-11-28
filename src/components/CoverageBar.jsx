@@ -9,7 +9,9 @@ export default function CoverageBar({ coverage, onTacticClick }) {
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-6 w-6 text-emerald-400" aria-hidden="true" />
           <div>
-            <div className="text-3xl font-bold tabular-nums text-white">{percentCovered}%</div>
+            <div className="text-3xl font-bold tabular-nums text-white" aria-live="polite" aria-atomic="true">
+              {percentCovered}%<span className="sr-only"> covered, {totals.exposed} of {total} techniques exposed</span>
+            </div>
             <div className="text-xs uppercase tracking-wide text-slate-400">Covered (partial + mitigated)</div>
           </div>
         </div>
@@ -41,6 +43,7 @@ export default function CoverageBar({ coverage, onTacticClick }) {
           <button key={t.id} type="button" onClick={() => onTacticClick(t.id)}
             className="rounded-full border border-rose-500/60 bg-rose-500/10 px-2.5 py-0.5 text-rose-200 hover:bg-rose-500/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
             {t.name} <span className="font-semibold">({t.count})</span>
+            <span className="sr-only"> exposed. Jump to tactic</span>
           </button>
         ))}
       </div>

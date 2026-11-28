@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Shield } from 'lucide-react'
 import useCoverageCalc from './hooks/useCoverageCalc.js'
 import PresetBar from './components/PresetBar.jsx'
@@ -19,6 +19,21 @@ export default function App() {
   const [activeIds, setActiveIds] = useState(() => new Set(readControlsFromUrl()))
   const [selectedId, setSelectedId] = useState(null)
   const [highlightTactic, setHighlightTactic] = useState(null)
+  const backgroundRef = useRef(null)
+
+  // While the drawer is open, make the rest of the page inert (unfocusable, hidden from screen readers).
+  // Layout effect so inert is lifted before the drawer's cleanup returns focus to the card.
+  useLayoutEffect(() => {
+    const el = backgroundRef.current
+    if (!el) return
+    if (selectedId) {
+      el.setAttribute('inert', '')
+      el.setAttribute('aria-hidden', 'true')
+    } else {
+      el.removeAttribute('inert')
+      el.removeAttribute('aria-hidden')
+    }
+  }, [selectedId])
 
   useEffect(() => {
     fetch('/data/attack_mvp.json')
@@ -60,7 +75,10 @@ export default function App() {
 
   const jumpToTactic = useCallback((id) => {
     setHighlightTactic(id)
-    document.getElementById(`tactic-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const target = document.getElementById(`tactic-${id}`)
+    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' })
+    target?.focus({ preventScroll: true })
     window.setTimeout(() => setHighlightTactic((cur) => (cur === id ? null : cur)), 2500)
   }, [])
 
@@ -73,11 +91,16 @@ export default function App() {
     return <main className="p-6 text-rose-300">Could not load /data/attack_mvp.json ({error}).</main>
   }
   if (!data || !coverage) {
-    return <main className="p-6 text-slate-400">Loading ATT&CK data…</main>
+    return <main className="p-6 text-slate-400" role="status">Loading ATT&CK data…</main>
   }
 
   return (
-    <div className="mx-auto max-w-[1600px] px-4 py-6 md:px-6">
+    <>
+    <a href="#matrix"
+      className="sr-only rounded bg-sky-600 px-3 py-2 font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50">
+      Skip to ATT&CK matrix
+    </a>
+    <div ref={backgroundRef} className="mx-auto max-w-[1600px] px-4 py-6 md:px-6">
       <header className="mb-5 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Shield className="h-8 w-8 text-emerald-400" aria-hidden="true" />
@@ -114,8 +137,9 @@ export default function App() {
       </div>
 
       <AttributionFooter meta={data.meta} />
+    </div>
 
-      <TechniqueDrawer
+    <TechniqueDrawer
         technique={selected}
         tactics={data.tactics}
         controls={data.controls}
@@ -123,6 +147,6 @@ export default function App() {
         onEnable={enable}
         onClose={closeDrawer}
       />
-    </div>
+    </>
   )
 }
