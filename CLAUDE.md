@@ -8,7 +8,7 @@ Non-negotiable rules live in `.claude/rules/constraints.md`. Read them before ch
 ## Stack
 - React 18+ (function components + hooks), Vite, Tailwind CSS (v3, PostCSS), `lucide-react` icons
 - Python 3 (standard library only) data builder: `scripts/build_attack_json.py`
-- Hosting target: Cloudflare Pages (static `dist/`), headers via `public/_headers`
+- Hosting: Cloudflare Workers static assets (`wrangler.jsonc`, serves `dist/`), headers via `public/_headers`. Workers Builds: build `npm run build`, deploy `npx wrangler deploy`
 
 ## Folder layout
 ```
