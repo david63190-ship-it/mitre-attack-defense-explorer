@@ -1,0 +1,14 @@
+// Cloudflare Workers (static assets only, no Worker script).
+// Workers Builds runs `npm run build` (tests + build + dist checks), then `npx wrangler deploy`.
+// Security headers come from dist/_headers, which Workers static assets apply.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mitre-attack-defense-explorer",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
