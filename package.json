@@ -6,9 +6,10 @@
   "scripts": {
     "data": "python3 scripts/build_attack_json.py",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vitest run && vite build && node scripts/check_dist.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:only": "vite build"
   },
   "dependencies": {
     "lucide-react": "^1.83.0",
@@ -16,11 +17,14 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.1",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.19",
-    "vite": "^5.4.21",
-    "vitest": "^3.2.7"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }
