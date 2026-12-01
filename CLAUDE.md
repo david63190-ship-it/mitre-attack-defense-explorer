@@ -43,5 +43,6 @@ Active control IDs are synced to `?controls=id1,id2` for shareable postures.
 - `python3 scripts/build_attack_json.py` — regenerate data
 - `npm run dev` — local dev server
 - `npm test` — Vitest unit tests (coverage rules + presets)
-- `npm run build` — production build to `dist/`
+- `npm run build` — tests, then production build to `dist/`, then `scripts/check_dist.mjs` (headers + data gate). Cloudflare Pages runs this, so a failure blocks the deploy.
+- `npm run build:only` — Vite build without the gate (local debugging only)
 - `npm run preview` — serve the built `dist/`
