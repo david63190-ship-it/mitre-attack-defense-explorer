@@ -1,5 +1,11 @@
-/* Shared SharpDataFlow top menu: copied verbatim from www.sharpdataflow.com.au on 03/12/2026 (strip rules removed). */
-#sdfnav{--sdf-bar:#c63f1f;--sdf-on-bar:#fff;--sdf-strip:#0b2338;--sdf-gold:#ffe2a8;--sdf-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+/* Shared SharpDataFlow top menu: copied verbatim from www.sharpdataflow.com.au on 03/12/2026 (contact strip included). */
+#sdfnav,.sdfstrip{--sdf-bar:#c63f1f;--sdf-on-bar:#fff;--sdf-strip:#0b2338;--sdf-gold:#ffe2a8;--sdf-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.sdfstrip{background:var(--sdf-strip);color:#e6edf3;font-family:var(--sdf-sans);font-size:13px;line-height:1.4}
+.sdfstrip-in{max-width:1080px;margin:0 auto;padding:6px 24px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:2px 20px}
+.sdfstrip a{color:#e6edf3;text-decoration:none}
+.sdfstrip a:hover{text-decoration:underline;text-underline-offset:3px}
+.sdfstrip a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:2px}
+@media(max-width:520px){.sdfstrip-l{display:none}.sdfstrip-in{justify-content:center}}
 #sdfnav{position:sticky;top:0;z-index:100;background:var(--sdf-bar);color:var(--sdf-on-bar);font-family:var(--sdf-sans);font-size:15px;line-height:1.4;text-align:left}
 #sdfnav,#sdfnav *{box-sizing:border-box}
 #sdfnav .sdfnav-in{position:relative;max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -39,7 +45,7 @@
   #sdfnav .sdfnav-menu a{white-space:normal;padding:10px 4px}
   #sdfnav .sdfnav-links a.sdfnav-cta{margin:14px 0 0;justify-content:center;text-align:center}
 }
-@media print{#sdfnav{display:none}}
+@media print{.sdfstrip,#sdfnav{display:none}}
 
 /* Local override for this app: scroll with the page (the left control column is sticky) and sit below the technique drawer (z-50). */
 #sdfnav{position:relative;z-index:40}

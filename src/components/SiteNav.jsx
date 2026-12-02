@@ -87,6 +87,11 @@ export default function SiteNav() {
   }, [])
 
   return (
+    <>
+    <div className="sdfstrip" id="sdfstrip"><div className="sdfstrip-in">
+      <a href="mailto:info@sharpdataflow.com.au"><span className="sdfstrip-l">Email: </span>info@sharpdataflow.com.au</a>
+      <a href="tel:+61435296096"><span className="sdfstrip-l">Phone: </span>0435 296 096</a>
+    </div></div>
     <header className="sdfnav" id="sdfnav" ref={rootRef}>
       <div className="sdfnav-in">
         <a className="sdfnav-logo" href={`${WWW}/`}>Sharp<span>Data</span>Flow</a>
@@ -118,5 +123,6 @@ export default function SiteNav() {
         </nav>
       </div>
     </header>
+    </>
   )
 }

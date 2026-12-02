@@ -29,8 +29,8 @@ export default function App() {
   useLayoutEffect(() => {
     const el = backgroundRef.current
     if (!el) return
-    // The shared site menu (SiteNav, rendered above App) is background too.
-    for (const node of [el, document.getElementById('sdfnav')].filter(Boolean)) {
+    // The shared site menu and contact strip (SiteNav, rendered above App) are background too.
+    for (const node of [el, document.getElementById('sdfstrip'), document.getElementById('sdfnav')].filter(Boolean)) {
       if (selectedId) {
         node.setAttribute('inert', '')
         node.setAttribute('aria-hidden', 'true')
