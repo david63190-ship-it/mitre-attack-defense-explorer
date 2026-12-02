@@ -1,0 +1,45 @@
+/* Shared SharpDataFlow top menu: copied verbatim from www.sharpdataflow.com.au on 03/12/2026 (strip rules removed). */
+#sdfnav{--sdf-bar:#c63f1f;--sdf-on-bar:#fff;--sdf-strip:#0b2338;--sdf-gold:#ffe2a8;--sdf-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#sdfnav{position:sticky;top:0;z-index:100;background:var(--sdf-bar);color:var(--sdf-on-bar);font-family:var(--sdf-sans);font-size:15px;line-height:1.4;text-align:left}
+#sdfnav,#sdfnav *{box-sizing:border-box}
+#sdfnav .sdfnav-in{position:relative;max-width:1080px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#sdfnav .sdfnav-logo{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-weight:700;font-size:22px;color:var(--sdf-on-bar);text-decoration:none;letter-spacing:.2px;margin:0;padding:0;border:0;white-space:nowrap}
+#sdfnav .sdfnav-logo span{color:var(--sdf-gold)}
+#sdfnav nav.sdfnav-links{display:flex;align-items:center;gap:2px;margin:0;padding:0;background:none;border:0;box-shadow:none;position:static}
+#sdfnav .sdfnav-links>a,#sdfnav .sdfnav-dd>button{color:var(--sdf-on-bar);font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;text-decoration:none;margin:0;padding:8px 11px;border:0;background:none;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#sdfnav .sdfnav-links>a:hover,#sdfnav .sdfnav-dd>button:hover,#sdfnav .sdfnav-dd>button[aria-expanded="true"],#sdfnav .sdfnav-links>a:focus-visible,#sdfnav .sdfnav-dd>button:focus-visible{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#sdfnav .sdfnav-links>a.is-current,#sdfnav .sdfnav-dd.is-current>button{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;font-weight:600}
+#sdfnav .sdfnav-dd{position:relative}
+#sdfnav .sdfnav-dd>button svg{width:10px;height:10px;transition:transform .15s}
+#sdfnav .sdfnav-dd>button[aria-expanded="true"] svg{transform:rotate(180deg)}
+#sdfnav .sdfnav-menu{display:none;position:absolute;top:100%;left:0;min-width:260px;background:var(--sdf-bar);border-radius:0 0 4px 4px;box-shadow:0 10px 24px rgba(0,0,0,.22);padding:6px 0 8px;margin:0;list-style:none;z-index:110}
+#sdfnav .sdfnav-menu.is-right{left:auto;right:0}
+#sdfnav .sdfnav-dd>button[aria-expanded="true"]+.sdfnav-menu{display:block}
+#sdfnav .sdfnav-menu li{margin:0;padding:0;list-style:none}
+#sdfnav .sdfnav-menu a{display:block;width:100%;padding:8px 20px;font-size:15px;font-weight:400;color:var(--sdf-on-bar);text-decoration:none;white-space:nowrap}
+#sdfnav .sdfnav-menu a:hover,#sdfnav .sdfnav-menu a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#sdfnav .sdfnav-menu a.is-current{text-decoration:underline;text-underline-offset:4px;font-weight:600}
+#sdfnav .sdfnav-menu hr{border:0;border-top:1px solid rgba(255,255,255,.3);margin:6px 20px}
+#sdfnav .sdfnav-links a.sdfnav-cta{background:#fff;color:var(--sdf-bar);font-weight:600;padding:8px 16px;margin-left:10px;border-radius:4px;text-decoration:none}
+#sdfnav .sdfnav-links a.sdfnav-cta:hover,#sdfnav .sdfnav-links a.sdfnav-cta:focus-visible{background:#fff;color:var(--sdf-bar);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#sdfnav a:focus-visible,#sdfnav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#sdfnav .sdfnav-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#sdfnav .sdfnav-toggle{display:none;flex-direction:column;justify-content:center;gap:4px;width:36px;height:36px;padding:0 6px;margin:0;background:none;border:none;cursor:pointer}
+#sdfnav .sdfnav-toggle span{display:block;width:100%;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+#sdfnav .sdfnav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#sdfnav .sdfnav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+#sdfnav .sdfnav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:1020px){
+  #sdfnav .sdfnav-in{padding:0 16px}
+  #sdfnav .sdfnav-toggle{display:flex}
+  #sdfnav nav.sdfnav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--sdf-bar);border-top:1px solid rgba(255,255,255,.3);box-shadow:0 10px 24px rgba(0,0,0,.22);padding:4px 16px 18px;max-height:calc(100vh - 64px);overflow-y:auto}
+  #sdfnav nav.sdfnav-links.open{display:flex}
+  #sdfnav .sdfnav-links>a,#sdfnav .sdfnav-dd>button{width:100%;justify-content:space-between;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.3);border-radius:0}
+  #sdfnav .sdfnav-menu,#sdfnav .sdfnav-menu.is-right{position:static;box-shadow:none;border-radius:0;padding:2px 0 6px 14px;min-width:0;left:auto;right:auto}
+  #sdfnav .sdfnav-menu a{white-space:normal;padding:10px 4px}
+  #sdfnav .sdfnav-links a.sdfnav-cta{margin:14px 0 0;justify-content:center;text-align:center}
+}
+@media print{#sdfnav{display:none}}
+
+/* Local override for this app: scroll with the page (the left control column is sticky) and sit below the technique drawer (z-50). */
+#sdfnav{position:relative;z-index:40}

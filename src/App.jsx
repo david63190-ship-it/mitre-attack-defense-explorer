@@ -29,12 +29,15 @@ export default function App() {
   useLayoutEffect(() => {
     const el = backgroundRef.current
     if (!el) return
-    if (selectedId) {
-      el.setAttribute('inert', '')
-      el.setAttribute('aria-hidden', 'true')
-    } else {
-      el.removeAttribute('inert')
-      el.removeAttribute('aria-hidden')
+    // The shared site menu (SiteNav, rendered above App) is background too.
+    for (const node of [el, document.getElementById('sdfnav')].filter(Boolean)) {
+      if (selectedId) {
+        node.setAttribute('inert', '')
+        node.setAttribute('aria-hidden', 'true')
+      } else {
+        node.removeAttribute('inert')
+        node.removeAttribute('aria-hidden')
+      }
     }
   }, [selectedId])
 
